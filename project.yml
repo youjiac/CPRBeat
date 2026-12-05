@@ -1,0 +1,43 @@
+name: CPRBeat
+options:
+  bundleIdPrefix: com.zachchen.hw
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: zh-Hant
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_CFBundleDisplayName: CPRBeat
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGNING_ALLOWED: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  CPRBeat:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+  CPRBeatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [CPRBeatUITests]
+    dependencies:
+      - target: CPRBeat
+    settings:
+      base:
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  CPRBeat:
+    build:
+      targets:
+        CPRBeat: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - CPRBeatUITests
